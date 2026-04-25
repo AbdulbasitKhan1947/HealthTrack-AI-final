@@ -1,0 +1,11 @@
+Description,Expected,Extracted,Precision,Recall,F1,Time (s)
+"I have fever, cough, and fatigue.","fever, cough, fatigue","fever, cough, fatigue",1.00,1.00,1.00,7.24
+"I'm feeling cold, shivering, and my whole body aches.","chills, body aches","cold, body aches, chills",0.67,1.00,0.80,8.67
+I have a headache and my stomach hurts.,"headache, abdominal pain",headache,1.00,0.50,0.67,2.11
+I feel nauseous and I've been vomiting.,"nausea, vomiting",vomiting,1.00,0.50,0.67,4.10
+I have chest pain and shortness of breath.,"chest pain, shortness of breath","fever, shortness of breath, chest pain, cough",0.50,1.00,0.67,1.27
+"I'm very tired, have no appetite, and my joints hurt.","fatigue, loss of appetite, joint pain","fever, loss of appetite, cough",0.33,0.33,0.33,0.93
+I have a rash on my arms that itches.,"rash, itching",rash,1.00,0.50,0.67,3.02
+I can't sleep and I feel anxious.,"insomnia, anxiety",insomnia,1.00,0.50,0.67,333.57
+I have frequent urination and increased thirst.,"frequent urination, increased thirst",,0.00,0.00,0.00,10.93
+I have back pain and numbness in my leg.,"back pain, numbness","fever, cough, back pain",0.33,0.50,0.40,1.99

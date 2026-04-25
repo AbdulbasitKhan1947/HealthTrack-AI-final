@@ -1,0 +1,32 @@
+                         precision    recall  f1-score   support
+
+              Allergies       0.01      0.06      0.02        17
+       Anxiety Disorder       0.11      0.05      0.07        20
+              Arthritis       0.09      0.06      0.07        18
+                 Asthma       0.00      0.00      0.00        21
+             Bronchitis       0.10      0.10      0.10        21
+               COVID-19       0.00      0.00      0.00        16
+            Common Cold       0.06      0.05      0.06        20
+         Conjunctivitis       0.00      0.00      0.00        13
+             Depression       0.06      0.06      0.06        16
+             Dermatitis       0.05      0.03      0.04        31
+               Diabetes       0.00      0.00      0.00        14
+                 Eczema       0.00      0.00      0.00        19
+                   GERD       0.00      0.00      0.00        14
+        Gastroenteritis       0.00      0.00      0.00         9
+           Hypertension       0.00      0.00      0.00        15
+              Influenza       0.00      0.00      0.00        23
+               Migraine       0.03      0.06      0.04        18
+         Osteoarthritis       0.00      0.00      0.00        21
+              Pneumonia       0.05      0.04      0.04        26
+              Psoriasis       0.25      0.05      0.08        20
+   Rheumatoid Arthritis       0.05      0.21      0.08        14
+               Sciatica       0.08      0.05      0.06        22
+              Sinusitis       0.17      0.06      0.09        17
+           Strep Throat       0.00      0.00      0.00        21
+            Tonsillitis       0.00      0.00      0.00        23
+Urinary Tract Infection       0.09      0.13      0.11        31
+
+               accuracy                           0.04       500
+              macro avg       0.05      0.04      0.03       500
+           weighted avg       0.05      0.04      0.04       500

@@ -1,0 +1,31 @@
+Symptoms,Expected,ML_Prediction,Rule_Prediction,ML_Correct,Rule_Correct
+"fever, cough, fatigue, body aches, chills",Influenza (Flu),Asthma,Influenza (Flu),0,1
+"sore throat, cough, runny nose, nasal congestion, fever",Common Cold,Asthma,Common Cold,0,1
+"cough, shortness of breath, wheezing, chest tightness",Asthma,Asthma,Asthma,1,1
+"fever, cough, shortness of breath, difficulty breathing, loss of smell",COVID-19,Asthma,COVID-19,0,1
+"sore throat, fever, swollen lymph nodes, fatigue",Strep Throat,Influenza,Strep Throat,0,1
+"fever, cough, sputum production, chest pain, difficulty breathing",Pneumonia,Asthma,Pneumonia,0,1
+"nasal congestion, facial pain, facial pressure, headache, nasal discharge",Sinusitis,Asthma,Sinusitis,0,1
+"cough, wheezing, shortness of breath, chest tightness",Bronchitis,Asthma,Asthma,0,0
+"fever, rash, joint pain, headache, body aches",Dengue Fever,Influenza,Dengue Fever,0,1
+"ear pain, ear discharge, hearing loss, fever",Ear Infection,Influenza,Ear Infection,0,1
+"headache, nausea, dizziness, sensitivity to light, vision problems",Migraine,Tonsillitis,Migraine,0,1
+"headache, confusion, fever, stiffness, sensitivity to light",Meningitis,Influenza,Meningitis,0,1
+"weakness, numbness, facial weakness, vision problems, confusion",Stroke,Asthma,Stroke,0,1
+"tremors, stiffness, slowness of movement, balance issues",Parkinson's Disease,Asthma,Parkinson's Disease,0,1
+"memory problems, confusion, difficulty speaking, personality changes",Alzheimer's Disease,Asthma,Alzheimer's Disease,0,1
+"seizures, confusion, loss of consciousness, muscle twitching",Epilepsy,Asthma,Epilepsy,0,1
+"nausea, vomiting, diarrhea, abdominal pain, fever",Gastroenteritis,Influenza,Gastroenteritis,0,1
+"heartburn, regurgitation, chest pain, difficulty swallowing",GERD,Asthma,GERD,0,1
+"abdominal pain, bloating, constipation, diarrhea, cramping",IBS,Conjunctivitis,IBS,0,1
+"jaundice, abdominal pain, fatigue, dark urine, loss of appetite",Hepatitis,Asthma,Hepatitis,0,1
+"constipation, bloating, abdominal pain, straining",Constipation,Pneumonia,Constipation,0,1
+"chest pain, shortness of breath, arm pain, jaw pain, sweating",Heart Attack,Asthma,Heart Attack,0,1
+"palpitations, irregular heartbeat, dizziness, chest pain",Arrhythmia,Asthma,Arrhythmia,0,1
+"high blood pressure, headache, dizziness, vision problems",Hypertension,Tonsillitis,Hypertension,0,1
+"joint pain, stiffness in joints, swelling in joints, fatigue",Rheumatoid Arthritis,Asthma,Rheumatoid Arthritis,0,1
+"back pain, leg pain, numbness, tingling",Sciatica,Asthma,Sciatica,0,1
+"joint pain, stiffness, swelling, age over 50",Osteoarthritis,Asthma,Osteoarthritis,0,1
+"rash, itching, dry skin, redness, scaling",Eczema,Asthma,Eczema,0,1
+"rash, itching, redness, dry patches, scaling",Psoriasis,Asthma,Psoriasis,0,1
+"hair loss, scalp itching, scaling, bald patches",Alopecia,Asthma,Alopecia,0,1

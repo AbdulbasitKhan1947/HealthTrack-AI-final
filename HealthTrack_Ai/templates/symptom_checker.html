@@ -1,0 +1,697 @@
+{% extends "base.html" %}
+
+{% block title %}Symptom Checker{% endblock %}
+{% block page_title %}Symptom Checker{% endblock %}
+{% block page_subtitle %}Tell us what you're feeling – we'll help you understand it{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Modern, attractive styling for symptom checker - consistent with sidebar theme */
+:root {
+    --primary: #2C6E9E;
+    --primary-dark: #1E4A6E;
+    --primary-light: #4A8FBF;
+    --primary-soft: #E8F0F8;
+    --grad-primary: linear-gradient(135deg, #2C6E9E 0%, #1E4A6E 100%);
+    --grad-soft: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    --shadow-md: 0 8px 20px rgba(0,0,0,0.05), 0 2px 4px rgba(0,0,0,0.02);
+    --shadow-lg: 0 20px 30px -12px rgba(0,0,0,0.1);
+    --transition-bounce: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+/* Hero description card */
+.hero-description {
+    background: var(--grad-soft);
+    border-radius: 28px;
+    border: 1px solid rgba(44,110,158,0.15);
+    transition: var(--transition-bounce);
+}
+.hero-description:hover {
+    box-shadow: var(--shadow-md);
+    border-color: rgba(44,110,158,0.3);
+}
+.hero-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--grad-primary);
+    border-radius: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+.hero-icon i {
+    font-size: 1.5rem;
+    color: white;
+}
+/* Natural textarea */
+.natural-textarea {
+    border: 2px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 1rem 1.2rem;
+    font-size: 1rem;
+    transition: all 0.2s;
+    background: #ffffff;
+    resize: vertical;
+}
+.natural-textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(44,110,158,0.15);
+    outline: none;
+}
+/* Extract button */
+.extract-btn {
+    background: var(--grad-primary);
+    border: none;
+    padding: 0.7rem 1.8rem;
+    border-radius: 40px;
+    font-weight: 600;
+    color: white;
+    transition: var(--transition-bounce);
+    box-shadow: 0 2px 6px rgba(44,110,158,0.2);
+}
+.extract-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(44,110,158,0.3);
+}
+.extract-btn:active {
+    transform: translateY(1px);
+}
+/* Category cards */
+.category-card {
+    background: white;
+    border-radius: 20px;
+    border: 1px solid #eef2f6;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    transition: var(--transition-bounce);
+}
+.category-card:hover {
+    border-color: var(--primary-light);
+    box-shadow: var(--shadow-md);
+}
+.category-header {
+    background: #ffffff;
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    font-size: 1rem;
+    color: #1e293b;
+    transition: background 0.2s;
+}
+.category-header:hover {
+    background: var(--primary-soft);
+}
+.category-header i:first-child {
+    color: var(--primary);
+    width: 28px;
+    font-size: 1.1rem;
+}
+.badge-count {
+    background: #eef2ff;
+    color: var(--primary);
+    border-radius: 30px;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    margin-left: 0.6rem;
+}
+.badge-count.has-selected {
+    background: var(--primary);
+    color: white;
+}
+.category-content {
+    display: none;
+    padding: 1.2rem 1.5rem;
+    border-top: 1px solid #eef2f6;
+    background: #fefefe;
+}
+.category-content.open {
+    display: block;
+}
+.symptom-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.symptom-tag {
+    background: #f1f5f9;
+    padding: 0.5rem 1.2rem;
+    border-radius: 40px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+    color: #334155;
+}
+.symptom-tag:hover {
+    background: var(--primary-soft);
+    border-color: var(--primary-light);
+    transform: scale(1.02);
+}
+.symptom-tag.selected {
+    background: var(--grad-primary);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 2px 6px rgba(44,110,158,0.3);
+}
+/* Selected symptoms panel */
+.selected-panel {
+    background: white;
+    border-radius: 28px;
+    border: 1px solid #eef2f6;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-md);
+    backdrop-filter: blur(2px);
+}
+.selected-symptoms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-height: 120px;
+    margin-bottom: 1.2rem;
+}
+.selected-tag {
+    background: var(--grad-primary);
+    color: white;
+    padding: 0.5rem 1rem 0.5rem 1.2rem;
+    border-radius: 40px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    transition: all 0.2s;
+}
+.selected-tag:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(44,110,158,0.2);
+}
+.selected-tag .remove {
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background 0.2s;
+}
+.selected-tag .remove:hover {
+    background: rgba(255,255,255,0.4);
+}
+/* Buttons */
+.btn-primary-custom {
+    background: var(--grad-primary);
+    border: none;
+    border-radius: 40px;
+    padding: 0.7rem;
+    font-weight: 600;
+    transition: var(--transition-bounce);
+    color: white;
+}
+.btn-primary-custom:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(44,110,158,0.3);
+}
+.btn-primary-custom:disabled {
+    background: #b0c4de;
+    transform: none;
+    box-shadow: none;
+}
+/* Diagnosis result */
+.result-card {
+    background: linear-gradient(135deg, #f8fafc, #ffffff);
+    border-radius: 24px;
+    border: 1px solid #eef2f6;
+}
+.confidence-bar {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.confidence-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+.confidence-fill.high { background: #10b981; }
+.confidence-fill.medium { background: #f59e0b; }
+.confidence-fill.low { background: #ef4444; }
+/* Search input */
+.search-wrapper {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+.search-wrapper i {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+}
+.search-wrapper input {
+    width: 100%;
+    padding: 0.8rem 1rem 0.8rem 2.5rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 60px;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+.search-wrapper input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(44,110,158,0.1);
+    outline: none;
+}
+/* Right panel sticky */
+.sticky-panel {
+    position: sticky;
+    top: 90px;
+}
+/* Responsive */
+@media (max-width: 992px) {
+    .sticky-panel {
+        position: relative;
+        top: 0;
+        margin-top: 2rem;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+{% if not session.user_id %}
+<div class="card text-center py-5">
+    <i class="fas fa-lock fa-4x text-primary mb-4"></i>
+    <h3>Login Required</h3>
+    <p>Please login to use the symptom checker.</p>
+    <div class="mt-4">
+        <a href="{{ url_for('login') }}" class="btn btn-primary">Login</a>
+        <a href="{{ url_for('register') }}" class="btn btn-outline ms-2">Register</a>
+    </div>
+</div>
+{% else %}
+<div class="row g-4">
+    <!-- Left column: Description + Categories -->
+    <div class="col-lg-8">
+        <!-- Hero description card -->
+        <div class="hero-description p-4 mb-4">
+            <div class="hero-icon">
+                <i class="fas fa-comment-medical"></i>
+            </div>
+            <h4 class="mb-2">Describe in your own words</h4>
+            <p class="text-muted mb-3">Write naturally – our system will understand your symptoms</p>
+            <textarea id="smartDescription" class="form-control natural-textarea" rows="3" 
+                placeholder="e.g., I've had a high fever since last night, I'm shivering, and my whole body aches. Also a bad cough."></textarea>
+            <div class="d-flex justify-content-end gap-2 mt-3">
+                <button id="extractSmartBtn" class="btn extract-btn">
+                    <i class="fas fa-magic me-1"></i> Extract Symptoms
+                </button>
+                <button id="clearSmartBtn" class="btn btn-outline-secondary rounded-pill">
+                    <i class="fas fa-undo-alt me-1"></i> Clear
+                </button>
+            </div>
+            <div id="smartStatus" class="small text-muted mt-2"></div>
+            <div class="alert alert-light mt-3 border-0 bg-light rounded-3">
+                <i class="fas fa-lightbulb text-warning me-2"></i>
+                <strong>Tip:</strong> The more detail you give, the more accurate the extraction.
+            </div>
+        </div>
+
+        <!-- Manual selection card -->
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+            <div class="card-header bg-transparent border-0 pt-4 px-4">
+                <h5 class="mb-0"><i class="fas fa-hand-peace me-2 text-primary"></i> Or select symptoms from categories</h5>
+            </div>
+            <div class="card-body pt-0 px-4 pb-4">
+                <div class="search-wrapper">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchSymptoms" placeholder="Search for any symptom...">
+                </div>
+                <div id="symptomCategories"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right column: Selected symptoms + Result -->
+    <div class="col-lg-4">
+        <div class="sticky-panel">
+            <!-- Selected symptoms panel -->
+            <div class="selected-panel mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="mb-0"><i class="fas fa-clipboard-list me-2 text-primary"></i>Your symptoms</h5>
+                    <button id="clearAllBtn" class="btn btn-sm btn-outline-danger rounded-pill" style="display: none;">
+                        <i class="fas fa-trash-alt me-1"></i> Clear all
+                    </button>
+                </div>
+                <div id="selectedSymptomsList" class="selected-symptoms">
+                    <p class="text-muted text-center w-100 my-3">No symptoms selected</p>
+                </div>
+                <button id="analyzeBtn" class="btn btn-primary-custom w-100" disabled>
+                    <i class="fas fa-stethoscope me-2"></i> Analyze symptoms
+                </button>
+                <div id="selectedCount" class="text-center small text-muted mt-2"></div>
+            </div>
+
+            <!-- Diagnosis result panel -->
+            <div class="selected-panel">
+                <h5 class="mb-3"><i class="fas fa-chart-line me-2 text-primary"></i>Possible condition</h5>
+                <div id="resultContainer" class="text-center py-3">
+                    <i class="fas fa-brain fa-3x text-muted mb-2"></i>
+                    <p class="text-muted small">Select symptoms and click "Analyze"</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// ============================================
+// COMPLETE SYMPTOM DATA (same as before, but we keep it)
+// ============================================
+const symptomCategoriesData = {
+    'Infectious & Respiratory Diseases': {
+        icon: 'fa-lungs',
+        symptoms: ['sore throat','cough','fever','shortness of breath','nasal congestion','wheezing','chest tightness','hoarse voice','difficulty speaking','ear pain','hearing loss','facial pain','runny nose','sputum production','barking cough','difficulty breathing','ear discharge','snoring','loss of smell','eye redness','watery discharge','eye itching','ear fullness','chills','fatigue','body aches','headache','swollen lymph nodes','nasal discharge','facial pressure']
+    },
+    'Mental & Behavioral Health': {
+        icon: 'fa-brain',
+        symptoms: ['low mood','loss of interest','sleep disturbances','fatigue','anxiety','restlessness','irritability','social withdrawal','delusions','hallucinations','disorganized thinking','repetitive thoughts','compulsive behaviors','flashbacks','nightmares','hypervigilance','mood swings','impulsivity','inattention','hyperactivity','social difficulties','communication issues','aggression','rule-breaking','panic attacks','fear','confusion','agitation','altered consciousness','chronic low mood','substance cravings','tremors','sweating','seizures']
+    },
+    'Gastrointestinal Diseases': {
+        icon: 'fa-utensils',
+        symptoms: ['nausea','vomiting','diarrhea','abdominal pain','bloating','constipation','bloody stool','heartburn','regurgitation','difficulty swallowing','loss of appetite','weight loss','indigestion','belching','flatulence','jaundice','abdominal distension','cramping','urgency','oily stool','foul-smelling stool','fever','rectal pain','rectal bleeding','straining during bowel movements']
+    },
+    'Cardiovascular & Circulatory': {
+        icon: 'fa-heart',
+        symptoms: ['chest pain','shortness of breath','palpitations','dizziness','fainting','fatigue','leg swelling','leg pain','numbness','weakness','cold extremities','irregular heartbeat','rapid heartbeat','high blood pressure','low blood pressure','sweating','nausea with chest pain','arm pain','jaw pain','back pain','blue discoloration of skin','coughing up blood']
+    },
+    'Neurological & Musculoskeletal': {
+        icon: 'fa-brain',
+        symptoms: ['headache','dizziness','confusion','numbness','weakness','tingling','tremors','stiffness','slowness of movement','balance issues','vision problems','double vision','drooping eyelid','facial weakness','back pain','neck pain','leg pain','shooting pain','muscle pain','joint pain','muscle cramps','muscle twitching','loss of coordination','memory problems','seizures','fainting','sensitivity to touch','difficulty walking','stiffness in joints','swelling in joints']
+    },
+    'Genitourinary & Reproductive': {
+        icon: 'fa-venus-mars',
+        symptoms: ['frequent urination','painful urination','blood in urine','urgency to urinate','weak urine stream','vaginal discharge','vaginal itching','vaginal odor','pelvic pain','testicular pain','scrotal swelling','erectile dysfunction','low libido','heavy menstrual bleeding','painful periods','irregular periods','absence of menstruation','vaginal bleeding between periods','vaginal dryness','painful intercourse','groin bulge','groin pain','urinary incontinence','difficulty emptying bladder','lower abdominal pain']
+    },
+    'Dermatological & Skin': {
+        icon: 'fa-hand-holding-heart',
+        symptoms: ['rash','itching','redness','dry skin','scaling','blisters','sores','lumps','bumps','skin growths','thickening of skin','discoloration of skin','hair loss','nail changes','skin peeling','skin cracking','swelling of skin','warmth of skin','painful skin','crusting','oozing','bruising easily','moles changing appearance','rough patches on skin']
+    },
+    'Eye & Vision': {
+        icon: 'fa-eye',
+        symptoms: ['blurred vision','eye pain','eye redness','eye itching','eye discharge','dry eyes','watery eyes','floaters','flashes of light','vision loss','double vision','crossed eyes','sensitivity to light','halos around lights','drooping eyelid','eyelid swelling','gritty sensation','foreign body sensation','difficulty seeing at night','loss of peripheral vision','eye strain','headache with vision changes']
+    },
+    'Hematological & Oncological': {
+        icon: 'fa-droplet',
+        symptoms: ['fatigue','weakness','pale skin','easy bruising','bleeding','frequent infections','fever','night sweats','unexplained weight loss','lumps or masses','bone pain','persistent cough','changes in mole','unusual bleeding','swollen lymph nodes','shortness of breath','dizziness','headache with neurological changes','abdominal pain with mass','jaundice']
+    },
+    'Metabolic & Endocrine': {
+        icon: 'fa-chart-line',
+        symptoms: ['fatigue','weight gain','weight loss','increased thirst','frequent urination','increased hunger','sweating','tremors','heat intolerance','cold intolerance','palpitations','muscle weakness','muscle cramps','dizziness','confusion','fainting','swelling in neck','hair thinning','dry skin','constipation','diarrhea','mood changes','irregular heartbeat']
+    },
+    'Miscellaneous & Other': {
+        icon: 'fa-ellipsis-h',
+        symptoms: ['pain in various body parts','fever','chills','fatigue','malaise','sleep disturbances','swelling of limbs or body','fluid retention','poor wound healing','mouth sores','tooth pain','jaw pain','hearing problems','ringing in ears','balance problems','allergies','drug reactions','trauma-related pain','post-operative pain','pregnancy-related symptoms','breastfeeding issues','sexual dysfunction','stress','anxiety','grief','adjustment difficulties','social issues','nutritional deficiencies','dehydration','electrolyte imbalance','poisoning symptoms','environmental injuries','heat-related symptoms','age-related decline','frailty','failure to thrive']
+    }
+};
+
+let selectedSymptoms = [];
+
+function formatSymptomName(symptom) {
+    return symptom.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+}
+
+function renderCategories() {
+    const container = document.getElementById('symptomCategories');
+    container.innerHTML = '';
+    for (const [categoryName, categoryData] of Object.entries(symptomCategoriesData)) {
+        const categoryId = categoryName.toLowerCase().replace(/[^a-z]/g, '-');
+        const categoryHtml = `
+            <div class="category-card" data-category="${categoryId}">
+                <div class="category-header">
+                    <span>
+                        <i class="fas ${categoryData.icon}"></i>
+                        ${categoryName}
+                        <span class="badge-count" id="${categoryId}-count">0</span>
+                    </span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="category-content">
+                    <div class="symptom-grid" id="${categoryId}-grid"></div>
+                </div>
+            </div>
+        `;
+        container.insertAdjacentHTML('beforeend', categoryHtml);
+        const grid = document.getElementById(`${categoryId}-grid`);
+        categoryData.symptoms.forEach(symptom => {
+            const displayName = formatSymptomName(symptom);
+            const tag = document.createElement('div');
+            tag.className = 'symptom-tag';
+            tag.textContent = displayName;
+            tag.setAttribute('data-symptom', symptom);
+            tag.onclick = () => toggleSymptom(tag, symptom, displayName);
+            grid.appendChild(tag);
+        });
+    }
+    document.querySelectorAll('.category-header').forEach(header => {
+        header.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const content = header.nextElementSibling;
+            content.classList.toggle('open');
+            const icon = header.querySelector('.fa-chevron-down, .fa-chevron-up');
+            if (content.classList.contains('open')) {
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            } else {
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            }
+        });
+    });
+    const firstContent = document.querySelector('.category-content');
+    if (firstContent) firstContent.classList.add('open');
+}
+
+function toggleSymptom(element, symptomKey, displayName) {
+    if (element.classList.contains('selected')) {
+        element.classList.remove('selected');
+        selectedSymptoms = selectedSymptoms.filter(s => s.key !== symptomKey);
+    } else {
+        element.classList.add('selected');
+        selectedSymptoms.push({ key: symptomKey, display: displayName });
+    }
+    updateSelectedDisplay();
+    updateCategoryBadges();
+}
+
+function updateSelectedDisplay() {
+    const container = document.getElementById('selectedSymptomsList');
+    const clearBtn = document.getElementById('clearAllBtn');
+    const analyzeBtn = document.getElementById('analyzeBtn');
+    const countSpan = document.getElementById('selectedCount');
+    if (selectedSymptoms.length === 0) {
+        container.innerHTML = '<p class="text-muted text-center w-100 my-3">No symptoms selected</p>';
+        clearBtn.style.display = 'none';
+        analyzeBtn.disabled = true;
+        countSpan.innerHTML = '';
+    } else {
+        container.innerHTML = selectedSymptoms.map(symptom => `
+            <div class="selected-tag">
+                <span>${symptom.display}</span>
+                <span class="remove" data-symptom="${symptom.key}">✕</span>
+            </div>
+        `).join('');
+        clearBtn.style.display = 'inline-block';
+        analyzeBtn.disabled = false;
+        countSpan.innerHTML = `${selectedSymptoms.length} symptom(s) selected`;
+    }
+    document.querySelectorAll('.remove').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const symptomKey = btn.getAttribute('data-symptom');
+            const tag = document.querySelector(`.symptom-tag[data-symptom="${symptomKey}"]`);
+            if (tag) tag.classList.remove('selected');
+            selectedSymptoms = selectedSymptoms.filter(s => s.key !== symptomKey);
+            updateSelectedDisplay();
+            updateCategoryBadges();
+        });
+    });
+}
+
+function updateCategoryBadges() {
+    for (const [categoryName, categoryData] of Object.entries(symptomCategoriesData)) {
+        const categoryId = categoryName.toLowerCase().replace(/[^a-z]/g, '-');
+        const count = selectedSymptoms.filter(s => categoryData.symptoms.includes(s.key)).length;
+        const badge = document.getElementById(`${categoryId}-count`);
+        if (badge) {
+            badge.textContent = count;
+            if (count > 0) badge.classList.add('has-selected');
+            else badge.classList.remove('has-selected');
+        }
+    }
+}
+
+document.getElementById('clearAllBtn').addEventListener('click', function() {
+    document.querySelectorAll('.symptom-tag.selected').forEach(tag => tag.classList.remove('selected'));
+    selectedSymptoms = [];
+    updateSelectedDisplay();
+    updateCategoryBadges();
+});
+
+document.getElementById('searchSymptoms').addEventListener('input', function(e) {
+    const term = e.target.value.toLowerCase().trim();
+    const allTags = document.querySelectorAll('.symptom-tag');
+    if (term === '') {
+        allTags.forEach(tag => tag.style.display = 'inline-flex');
+        document.querySelectorAll('.category-content').forEach(c => c.classList.remove('open'));
+        const first = document.querySelector('.category-content');
+        if (first) first.classList.add('open');
+    } else {
+        allTags.forEach(tag => {
+            const text = tag.textContent.toLowerCase();
+            if (text.includes(term)) {
+                tag.style.display = 'inline-flex';
+                const parent = tag.closest('.category-content');
+                if (parent && !parent.classList.contains('open')) parent.classList.add('open');
+            } else {
+                tag.style.display = 'none';
+            }
+        });
+    }
+});
+
+// Smart extraction (calls /extract-symptoms)
+document.getElementById('extractSmartBtn').addEventListener('click', function() {
+    const description = document.getElementById('smartDescription').value.trim();
+    if (!description) {
+        alert('Please describe your symptoms first.');
+        return;
+    }
+    const btn = this;
+    const statusDiv = document.getElementById('smartStatus');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Extracting...';
+    statusDiv.innerHTML = 'Processing your description...';
+    fetch('/extract-symptoms', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ description: description })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.error) {
+            statusDiv.innerHTML = '<span class="text-danger">Error: ' + data.error + '</span>';
+        } else {
+            const extracted = data.symptoms;
+            let added = 0;
+            extracted.forEach(sym => {
+                const tag = document.querySelector(`.symptom-tag[data-symptom="${sym.key}"]`);
+                if (tag && !tag.classList.contains('selected')) {
+                    tag.classList.add('selected');
+                    selectedSymptoms.push({ key: sym.key, display: sym.display });
+                    added++;
+                }
+            });
+            updateSelectedDisplay();
+            updateCategoryBadges();
+            statusDiv.innerHTML = `<span class="text-success">✓ Extracted ${extracted.length} symptom(s). ${added} new symptoms selected.</span>`;
+        }
+    })
+    .catch(err => {
+        statusDiv.innerHTML = '<span class="text-danger">Extraction failed. Please try again.</span>';
+        console.error(err);
+    })
+    .finally(() => {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-magic me-1"></i> Extract Symptoms';
+        setTimeout(() => { if (statusDiv.innerHTML && !statusDiv.innerHTML.includes('Error')) statusDiv.innerHTML = ''; }, 4000);
+    });
+});
+
+document.getElementById('clearSmartBtn').addEventListener('click', function() {
+    document.getElementById('smartDescription').value = '';
+    document.getElementById('smartStatus').innerHTML = '';
+});
+
+// Analyze button
+document.getElementById('analyzeBtn').addEventListener('click', function() {
+    if (selectedSymptoms.length === 0) {
+        alert('Please select or extract at least one symptom.');
+        return;
+    }
+    const symptomNames = selectedSymptoms.map(s => s.key);
+    const btn = this;
+    const resultContainer = document.getElementById('resultContainer');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Analyzing...';
+    resultContainer.innerHTML = '<div class="text-center py-4"><div class="spinner-border text-primary"></div><p class="mt-2">Analyzing your symptoms...</p></div>';
+    fetch('/predict-disease', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ symptoms: symptomNames })
+    })
+    .then(res => res.json())
+    .then(data => {
+        const confidenceClass = data.confidence >= 70 ? 'high' : (data.confidence >= 40 ? 'medium' : 'low');
+        let doctorsHtml = '';
+        if (data.doctors && data.doctors.length > 0) {
+            doctorsHtml = '<div class="mt-3"><strong><i class="fas fa-user-md me-1"></i>Recommended Doctors:</strong><div class="mt-2">';
+            data.doctors.slice(0, 3).forEach(doctor => {
+                doctorsHtml += `
+                    <div class="d-flex justify-content-between align-items-start border rounded-3 p-2 mb-2 bg-white">
+                        <div>
+                            <strong>${doctor.name}</strong><br>
+                            <small class="text-muted">${doctor.hospital || ''}</small><br>
+                            <small class="text-muted">${doctor.specialization}</small>
+                        </div>
+                        <a href="/book-appointment/${doctor.id}?disease=${encodeURIComponent(data.disease)}&confidence=${data.confidence}&symptoms=${encodeURIComponent(symptomNames.join(', '))}" class="btn btn-sm btn-primary rounded-pill">Book</a>
+                    </div>
+                `;
+            });
+            doctorsHtml += '</div></div>';
+        } else {
+            doctorsHtml = `<div class="mt-3"><a href="/find-doctors?specialization=${encodeURIComponent(data.specialist)}" class="btn btn-primary w-100 rounded-pill">Find ${data.specialist}s</a></div>`;
+        }
+        resultContainer.innerHTML = `
+            <div class="text-center">
+                <i class="fas fa-heartbeat fa-3x text-primary mb-2"></i>
+                <h4 class="fw-bold">${data.disease}</h4>
+                <div class="mt-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Confidence</span>
+                        <span class="fw-bold">${data.confidence}%</span>
+                    </div>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill ${confidenceClass}" style="width: ${data.confidence}%;"></div>
+                    </div>
+                </div>
+                <div class="alert alert-info mt-3 rounded-3">
+                    <i class="fas fa-user-md me-2"></i>
+                    <strong>Recommended specialist:</strong> ${data.specialist}
+                </div>
+                ${doctorsHtml}
+            </div>
+        `;
+    })
+    .catch(error => {
+        resultContainer.innerHTML = `<div class="alert alert-danger text-center">Analysis failed. Please try again.</div>`;
+    })
+    .finally(() => {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-stethoscope me-2"></i> Analyze symptoms';
+    });
+});
+
+renderCategories();
+updateSelectedDisplay();
+</script>
+{% endif %}
+{% endblock %}
